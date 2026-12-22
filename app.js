@@ -35,4 +35,19 @@ function render(list) {
     grid.replaceChildren(...cards);
 }
 
-render(equipments);
+// render(equipments);
+
+// ---------- P3: ค้นหา ----------
+const searchInput = document.querySelector("#search");
+
+function applyFilters() {
+const keyword = searchInput.value.trim().toLowerCase();
+const result = equipments.filter((item) =>
+item.name.toLowerCase().includes(keyword));
+render(result);
+}
+
+searchInput.addEventListener("input", applyFilters);
+
+// ---------- เริ่มทํา งาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
+applyFilters();
