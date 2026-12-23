@@ -7,6 +7,7 @@ import { Equipment } from '../models/equipment';
   styleUrl: './equipment-list.css',
   templateUrl: './equipment-list.html',
 })
+
 export class EquipmentList {
   title = 'อุปกรณ์ทั้งหมด';
 
@@ -19,9 +20,17 @@ export class EquipmentList {
     { id: 6, name: 'โน้ตบุ๊ก', category: 'คอมพิวเตอร์', status: 'available' },
   ];
 
+  keyword = '';
+
+  get filtered(): Equipment[] {
+    const text = this.keyword.trim().toLowerCase();
+    return this.equipments.filter((item) => item.name.toLowerCase().includes(text));
+  }
+
   get availableCount(): number {
     return this.equipments.filter((item) => item.status === 'available').length;
   }
+
   toggle(item: Equipment): void {
     item.status = item.status === 'available' ? 'borrowed' : 'available';
   }
