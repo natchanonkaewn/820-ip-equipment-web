@@ -1,3 +1,4 @@
+/*
 * {
   box-sizing: border-box;
 }
@@ -126,13 +127,14 @@ body {
   min-width: 200px;
 }
 
-/* W02-P4 */
+
 .summary {
   color: #555;
   font-weight: bold;
 }
 
-/* ---------- W02-P5: ปุ่มยืม/คืน ---------- */
+
+
 .btn {
   display: block;
   margin-top: 12px;
@@ -149,7 +151,9 @@ body {
   background: #163a5a;
 }
 
-/* ---------- W03-P1: ข้อความสถานะ ---------- */
+
+
+
 .message {
   grid-column: 1 / -1;
   padding: 32px;
